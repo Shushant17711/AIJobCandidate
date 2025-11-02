@@ -1,0 +1,611 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Skill Synonym Database",
+  "description": "Bidirectional mappings of skill synonyms for intelligent skill matching. Each synonym group has a primary term and a list of equivalent terms.",
+  "version": "1.0.0",
+  "synonym_groups": [
+    {
+      "primary": "JavaScript",
+      "synonyms": [
+        "JS",
+        "ECMAScript",
+        "ES6",
+        "ES2015",
+        "ES2016",
+        "ES2017",
+        "ES2018",
+        "ES2019",
+        "ES2020",
+        "Node.js",
+        "NodeJS"
+      ]
+    },
+    {
+      "primary": "TypeScript",
+      "synonyms": [
+        "TS"
+      ]
+    },
+    {
+      "primary": "Python",
+      "synonyms": [
+        "Python3",
+        "Python 3",
+        "Py"
+      ]
+    },
+    {
+      "primary": "Java",
+      "synonyms": [
+        "JDK",
+        "Java SE",
+        "Java EE",
+        "Jakarta EE"
+      ]
+    },
+    {
+      "primary": "C#",
+      "synonyms": [
+        "CSharp",
+        "C Sharp",
+        ".NET",
+        "dotnet"
+      ]
+    },
+    {
+      "primary": "C++",
+      "synonyms": [
+        "CPP",
+        "C Plus Plus"
+      ]
+    },
+    {
+      "primary": "Go",
+      "synonyms": [
+        "Golang"
+      ]
+    },
+    {
+      "primary": "Ruby",
+      "synonyms": [
+        "Ruby on Rails",
+        "RoR",
+        "Rails"
+      ]
+    },
+    {
+      "primary": "PHP",
+      "synonyms": [
+        "PHP7",
+        "PHP8"
+      ]
+    },
+    {
+      "primary": "Swift",
+      "synonyms": [
+        "SwiftUI"
+      ]
+    },
+    {
+      "primary": "Kotlin",
+      "synonyms": [
+        "Kotlin/JVM"
+      ]
+    },
+    {
+      "primary": "Rust",
+      "synonyms": [
+        "Rust Lang"
+      ]
+    },
+    {
+      "primary": "SQL",
+      "synonyms": [
+        "Structured Query Language",
+        "T-SQL",
+        "PL/SQL",
+        "SQL Server"
+      ]
+    },
+    {
+      "primary": "NoSQL",
+      "synonyms": [
+        "Non-relational Database",
+        "Document Database"
+      ]
+    },
+    {
+      "primary": "React",
+      "synonyms": [
+        "ReactJS",
+        "React.js",
+        "React Native"
+      ]
+    },
+    {
+      "primary": "Angular",
+      "synonyms": [
+        "AngularJS",
+        "Angular.js",
+        "Angular 2+"
+      ]
+    },
+    {
+      "primary": "Vue",
+      "synonyms": [
+        "VueJS",
+        "Vue.js"
+      ]
+    },
+    {
+      "primary": "jQuery",
+      "synonyms": [
+        "JQuery"
+      ]
+    },
+    {
+      "primary": "Express",
+      "synonyms": [
+        "ExpressJS",
+        "Express.js"
+      ]
+    },
+    {
+      "primary": "Django",
+      "synonyms": [
+        "Django Framework"
+      ]
+    },
+    {
+      "primary": "Flask",
+      "synonyms": [
+        "Flask Framework"
+      ]
+    },
+    {
+      "primary": "Spring",
+      "synonyms": [
+        "Spring Boot",
+        "Spring Framework",
+        "Spring MVC"
+      ]
+    },
+    {
+      "primary": "ASP.NET",
+      "synonyms": [
+        "ASP.NET Core",
+        "ASP.NET MVC"
+      ]
+    },
+    {
+      "primary": "Laravel",
+      "synonyms": [
+        "Laravel Framework"
+      ]
+    },
+    {
+      "primary": "Kubernetes",
+      "synonyms": [
+        "K8s",
+        "K8",
+        "Container Orchestration"
+      ]
+    },
+    {
+      "primary": "Docker",
+      "synonyms": [
+        "Docker Container",
+        "Containerization"
+      ]
+    },
+    {
+      "primary": "AWS",
+      "synonyms": [
+        "Amazon Web Services",
+        "Amazon AWS",
+        "EC2",
+        "S3",
+        "Lambda"
+      ]
+    },
+    {
+      "primary": "Azure",
+      "synonyms": [
+        "Microsoft Azure",
+        "Azure Cloud"
+      ]
+    },
+    {
+      "primary": "GCP",
+      "synonyms": [
+        "Google Cloud Platform",
+        "Google Cloud",
+        "GCE"
+      ]
+    },
+    {
+      "primary": "CI/CD",
+      "synonyms": [
+        "Continuous Integration",
+        "Continuous Deployment",
+        "Continuous Delivery",
+        "DevOps Pipeline"
+      ]
+    },
+    {
+      "primary": "Jenkins",
+      "synonyms": [
+        "Jenkins CI",
+        "Jenkins Pipeline"
+      ]
+    },
+    {
+      "primary": "Git",
+      "synonyms": [
+        "GitHub",
+        "GitLab",
+        "Version Control",
+        "Source Control"
+      ]
+    },
+    {
+      "primary": "MongoDB",
+      "synonyms": [
+        "Mongo",
+        "Mongo DB"
+      ]
+    },
+    {
+      "primary": "PostgreSQL",
+      "synonyms": [
+        "Postgres",
+        "PSQL"
+      ]
+    },
+    {
+      "primary": "MySQL",
+      "synonyms": [
+        "My SQL"
+      ]
+    },
+    {
+      "primary": "Redis",
+      "synonyms": [
+        "Redis Cache",
+        "In-Memory Database"
+      ]
+    },
+    {
+      "primary": "Elasticsearch",
+      "synonyms": [
+        "Elastic Search",
+        "ES",
+        "ELK Stack"
+      ]
+    },
+    {
+      "primary": "GraphQL",
+      "synonyms": [
+        "Graph QL"
+      ]
+    },
+    {
+      "primary": "REST API",
+      "synonyms": [
+        "RESTful API",
+        "REST",
+        "RESTful Web Services",
+        "HTTP API"
+      ]
+    },
+    {
+      "primary": "Machine Learning",
+      "synonyms": [
+        "ML",
+        "Statistical Learning",
+        "Predictive Modeling"
+      ]
+    },
+    {
+      "primary": "Deep Learning",
+      "synonyms": [
+        "DL",
+        "Neural Networks",
+        "Deep Neural Networks",
+        "DNN"
+      ]
+    },
+    {
+      "primary": "Artificial Intelligence",
+      "synonyms": [
+        "AI",
+        "Cognitive Computing"
+      ]
+    },
+    {
+      "primary": "Natural Language Processing",
+      "synonyms": [
+        "NLP",
+        "Text Analytics",
+        "Text Mining"
+      ]
+    },
+    {
+      "primary": "TensorFlow",
+      "synonyms": [
+        "Tensor Flow",
+        "TF"
+      ]
+    },
+    {
+      "primary": "PyTorch",
+      "synonyms": [
+        "Py Torch",
+        "Torch"
+      ]
+    },
+    {
+      "primary": "Scikit-learn",
+      "synonyms": [
+        "sklearn",
+        "scikit learn"
+      ]
+    },
+    {
+      "primary": "Pandas",
+      "synonyms": [
+        "Python Pandas"
+      ]
+    },
+    {
+      "primary": "NumPy",
+      "synonyms": [
+        "Numpy",
+        "Numerical Python"
+      ]
+    },
+    {
+      "primary": "Apache Spark",
+      "synonyms": [
+        "Spark",
+        "PySpark"
+      ]
+    },
+    {
+      "primary": "Hadoop",
+      "synonyms": [
+        "Apache Hadoop",
+        "HDFS"
+      ]
+    },
+    {
+      "primary": "Kafka",
+      "synonyms": [
+        "Apache Kafka",
+        "Kafka Streams"
+      ]
+    },
+    {
+      "primary": "Terraform",
+      "synonyms": [
+        "Infrastructure as Code",
+        "IaC"
+      ]
+    },
+    {
+      "primary": "Ansible",
+      "synonyms": [
+        "Configuration Management"
+      ]
+    },
+    {
+      "primary": "Agile",
+      "synonyms": [
+        "Scrum",
+        "Agile Methodology",
+        "Agile Development"
+      ]
+    },
+    {
+      "primary": "Test-Driven Development",
+      "synonyms": [
+        "TDD",
+        "Test Driven Development"
+      ]
+    },
+    {
+      "primary": "Unit Testing",
+      "synonyms": [
+        "Unit Tests",
+        "Test Automation"
+      ]
+    },
+    {
+      "primary": "Jest",
+      "synonyms": [
+        "Jest Testing",
+        "Jest Framework"
+      ]
+    },
+    {
+      "primary": "Pytest",
+      "synonyms": [
+        "PyTest",
+        "Python Testing"
+      ]
+    },
+    {
+      "primary": "JUnit",
+      "synonyms": [
+        "JUnit5",
+        "Java Testing"
+      ]
+    },
+    {
+      "primary": "Selenium",
+      "synonyms": [
+        "Selenium WebDriver",
+        "Browser Automation"
+      ]
+    },
+    {
+      "primary": "Microservices",
+      "synonyms": [
+        "Microservice Architecture",
+        "Service-Oriented Architecture",
+        "SOA"
+      ]
+    },
+    {
+      "primary": "Serverless",
+      "synonyms": [
+        "Serverless Architecture",
+        "FaaS",
+        "Function as a Service"
+      ]
+    },
+    {
+      "primary": "GraphQL",
+      "synonyms": [
+        "Graph QL",
+        "GraphQL API"
+      ]
+    },
+    {
+      "primary": "Webpack",
+      "synonyms": [
+        "Module Bundler",
+        "Web Pack"
+      ]
+    },
+    {
+      "primary": "Babel",
+      "synonyms": [
+        "JavaScript Compiler",
+        "JS Transpiler"
+      ]
+    },
+    {
+      "primary": "HTML",
+      "synonyms": [
+        "HTML5",
+        "Hypertext Markup Language"
+      ]
+    },
+    {
+      "primary": "CSS",
+      "synonyms": [
+        "CSS3",
+        "Cascading Style Sheets",
+        "Stylesheets"
+      ]
+    },
+    {
+      "primary": "Sass",
+      "synonyms": [
+        "SCSS",
+        "Syntactically Awesome Style Sheets"
+      ]
+    },
+    {
+      "primary": "Bootstrap",
+      "synonyms": [
+        "Bootstrap CSS",
+        "Bootstrap Framework"
+      ]
+    },
+    {
+      "primary": "Tailwind CSS",
+      "synonyms": [
+        "TailwindCSS",
+        "Tailwind"
+      ]
+    },
+    {
+      "primary": "Material UI",
+      "synonyms": [
+        "MUI",
+        "Material Design",
+        "Material-UI"
+      ]
+    },
+    {
+      "primary": "Redux",
+      "synonyms": [
+        "Redux Toolkit",
+        "State Management"
+      ]
+    },
+    {
+      "primary": "OAuth",
+      "synonyms": [
+        "OAuth2",
+        "OAuth 2.0",
+        "Authentication"
+      ]
+    },
+    {
+      "primary": "JWT",
+      "synonyms": [
+        "JSON Web Token",
+        "JSON Web Tokens"
+      ]
+    },
+    {
+      "primary": "Linux",
+      "synonyms": [
+        "Unix",
+        "Ubuntu",
+        "CentOS",
+        "RHEL",
+        "Debian"
+      ]
+    },
+    {
+      "primary": "Bash",
+      "synonyms": [
+        "Shell Scripting",
+        "Bash Scripting",
+        "Shell"
+      ]
+    },
+    {
+      "primary": "PowerShell",
+      "synonyms": [
+        "Power Shell",
+        "PS"
+      ]
+    },
+    {
+      "primary": "Nginx",
+      "synonyms": [
+        "NGINX",
+        "Web Server"
+      ]
+    },
+    {
+      "primary": "Apache",
+      "synonyms": [
+        "Apache HTTP Server",
+        "Apache Web Server"
+      ]
+    },
+    {
+      "primary": "TestSkill",
+      "synonyms": [
+        "TS",
+        "Test-Skill",
+        "TestingSkill"
+      ]
+    },
+    {
+      "primary": "UpdateTest",
+      "synonyms": [
+        "UT1",
+        "UT2",
+        "UT3",
+        "UT4"
+      ]
+    }
+  ]
+}

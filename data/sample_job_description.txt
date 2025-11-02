@@ -1,0 +1,68 @@
+SOFTWARE ENGINEER POSITION
+
+Company: InnovateTech Solutions
+Location: San Francisco, CA (Hybrid)
+Employment Type: Full-time
+
+ABOUT THE ROLE
+
+We are seeking a talented Software Engineer to join our growing engineering team. You will be responsible for designing, developing, and maintaining scalable web applications that serve millions of users. This role offers the opportunity to work with modern technologies and contribute to exciting projects in a collaborative environment.
+
+REQUIRED QUALIFICATIONS
+
+- Bachelor's degree in Computer Science or related field
+- 3+ years of professional software development experience
+- Strong proficiency in Python and JavaScript
+- Experience with web frameworks such as Django, Flask, or Node.js
+- Solid understanding of React or similar front-end frameworks
+- Experience with RESTful API design and development
+- Proficiency with SQL databases (PostgreSQL or MySQL)
+- Strong knowledge of Git version control
+- Experience with Agile/Scrum methodologies
+- Excellent problem-solving and debugging skills
+
+PREFERRED QUALIFICATIONS
+
+- Experience with cloud platforms (AWS, Azure, or GCP)
+- Knowledge of Docker and containerization
+- Experience with CI/CD pipelines
+- Familiarity with microservices architecture
+- Experience with NoSQL databases (MongoDB, Redis)
+- Understanding of software testing and test-driven development
+- Experience mentoring junior developers
+
+RESPONSIBILITIES
+
+- Design and implement new features for our web applications
+- Write clean, maintainable, and well-documented code
+- Collaborate with cross-functional teams including product managers and designers
+- Participate in code reviews and provide constructive feedback
+- Optimize application performance and scalability
+- Debug and resolve technical issues
+- Contribute to technical documentation
+- Stay current with emerging technologies and industry trends
+
+TECHNICAL STACK
+
+- Backend: Python (Django/Flask), Node.js
+- Frontend: React, TypeScript, HTML/CSS
+- Databases: PostgreSQL, Redis
+- Cloud: AWS (EC2, S3, Lambda, RDS)
+- DevOps: Docker, Kubernetes, Jenkins, Git
+- Tools: JIRA, Confluence, Slack
+
+WHAT WE OFFER
+
+- Competitive salary and equity package
+- Comprehensive health, dental, and vision insurance
+- 401(k) with company match
+- Flexible work arrangements
+- Professional development opportunities
+- Collaborative and inclusive work environment
+- Modern office with latest technology
+
+TO APPLY
+
+Please submit your resume and a brief cover letter explaining why you're interested in this position and how your experience aligns with our requirements.
+
+InnovateTech Solutions is an equal opportunity employer committed to building a diverse and inclusive team.
