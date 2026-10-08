@@ -273,4 +273,4 @@ pytest tests/
 
 ## License
 
-This project is for educational and demonstration purposes.
+MIT. See [LICENSE](LICENSE).
