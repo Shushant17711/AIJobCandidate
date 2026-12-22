@@ -66,9 +66,11 @@ Thumbs.db
 # Project specific
 models/*.bin
 models/*.pkl
-data/sample_resumes/
 *.csv
 *.log
 
 # spaCy models
 *.tar.gz
+
+# Uploaded resumes are personal data: never commit them
+uploads/

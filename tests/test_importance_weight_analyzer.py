@@ -73,7 +73,7 @@ class TestImportanceWeightAnalyzer:
         analyzer = ImportanceWeightAnalyzer()
 
         # Should use default path data/default_weights.json
-        assert analyzer.default_weights_path == "data/default_weights.json"
+        assert analyzer.default_weights_path.replace("\\", "/").endswith("data/default_weights.json")
 
     def test_detect_critical_indicator_required(self, analyzer_no_defaults):
         """Test detection of 'required' as critical indicator."""

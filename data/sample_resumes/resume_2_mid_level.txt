@@ -1,0 +1,17 @@
+SAM SPECIMEN (fictional sample)
+Web Developer
+
+SUMMARY
+Web developer with 3 years of experience in Python and JavaScript.
+
+SKILLS
+Python, JavaScript, Flask, React, MySQL, Git, HTML, CSS
+
+EXPERIENCE
+Web Developer, Placeholder Ltd (2021 - 2024)
+- Developed features for a Flask web application with a MySQL database
+- Built React components and worked with designers on the front end
+- Used Git for version control in a Scrum team
+
+EDUCATION
+Bachelor of Science, Information Technology

@@ -62,7 +62,8 @@ class ImportanceWeightAnalyzer:
                                  If None, uses 'data/default_weights.json'
         """
         if default_weights_path is None:
-            default_weights_path = "data/default_weights.json"
+            default_weights_path = str(
+                Path(__file__).resolve().parent.parent / "data" / "default_weights.json")
 
         self.default_weights_path = default_weights_path
         self._default_weights: Dict[str, float] = {}

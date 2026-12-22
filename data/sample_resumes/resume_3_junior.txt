@@ -1,0 +1,15 @@
+ROBIN MOCK (fictional sample)
+Graduate Developer
+
+SUMMARY
+Recent graduate looking for a first job in software development.
+
+SKILLS
+Java, HTML, CSS, basic Python
+
+PROJECTS
+- Library management program in Java for a university course
+- Personal website in HTML and CSS
+
+EDUCATION
+Bachelor of Engineering, Computer Science

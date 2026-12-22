@@ -65,9 +65,24 @@ class TestScoringEngine:
         score, matched = engine.calculate_keyword_match_score(
             resume_keywords, job_keywords)
 
-        # All three should match partially (0.5 each), so 1.5/3 = 50%
-        assert score == 50.0
+        # Each job keyword is one whole word of a resume keyword: 0.7 each
+        assert score == pytest.approx(70.0)
         assert len(matched) == 3
+
+    @pytest.mark.parametrize("needs, has", [
+        ("Java", "JavaScript"), ("Go", "Django"), ("Go", "MongoDB"), ("C", "Scala"), ("R", "React"),
+        ("Git", "DigitalOcean"), ("SQL", "NoSQL"), ("Python", "PostgreSQL"),
+    ])
+    def test_names_that_share_letters_are_different_skills(self, engine, needs, has):
+        score, matched, missing, _, _ = engine.calculate_skill_match_score([has], [needs])
+        assert score == 0.0 and matched == [] and missing == [needs.lower()]
+
+    def test_a_specific_skill_shows_the_general_one_but_not_the_reverse(self, engine):
+        assert engine.calculate_skill_match_score(["PostgreSQL"], ["SQL"])[0] == pytest.approx(80.0)
+        assert engine.calculate_skill_match_score(["SQL"], ["PostgreSQL"])[0] == 0.0
+
+    def test_keywords_match_on_whole_words(self, engine):
+        assert engine.calculate_keyword_match_score(["javascript"], ["java"])[0] == 0.0
 
     def test_calculate_keyword_match_score_no_matches(self, engine):
         """Test keyword matching with no matches."""

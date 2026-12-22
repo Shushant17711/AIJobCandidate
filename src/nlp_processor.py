@@ -9,6 +9,7 @@ import re
 import spacy
 from typing import Dict, List, Tuple
 from collections import Counter
+from src.skill_matcher import SkillMatcher
 from src.skill_normalizer import SkillNormalizer
 from src.proficiency_detector import ProficiencyDetector
 
@@ -40,6 +41,7 @@ class NLPProcessor:
             )
 
         self.skill_normalizer = SkillNormalizer()
+        self.skill_matcher = SkillMatcher(self.skill_normalizer.variation_to_canonical)
         self.proficiency_detector = ProficiencyDetector()
 
     def extract_entities(self, text: str) -> Dict[str, List[str]]:
@@ -86,58 +88,7 @@ class NLPProcessor:
         if not text or not text.strip():
             return []
 
-        skills_found = []
-        text_lower = text.lower()
-
-        # Get all known skill variations from the normalizer
-        all_variations = list(
-            self.skill_normalizer.variation_to_canonical.keys())
-
-        # Sort by length (descending) to match longer phrases first
-        all_variations.sort(key=len, reverse=True)
-
-        # Track positions to avoid overlapping matches
-        matched_positions = set()
-
-        for variation in all_variations:
-            # Handle special characters in skill names
-            escaped_variation = re.escape(variation)
-
-            # Create multiple patterns for better matching
-            patterns = [
-                # Standard word boundary match
-                r'\b' + escaped_variation + r'\b',
-                # Match with common separators (slash, comma, etc.)
-                r'(?:^|[\s,/\(\)\[\]\{\}])' +
-                escaped_variation + r'(?:$|[\s,/\(\)\[\]\{\}])',
-                # Match in bullet points or lists
-                r'(?:^|[\s•\-\*])' + escaped_variation + r'(?:$|[\s,\.\;\:])',
-            ]
-
-            for pattern in patterns:
-                try:
-                    for match in re.finditer(pattern, text_lower, re.MULTILINE):
-                        # Get the actual skill text (strip surrounding chars)
-                        matched_text = match.group().strip(' ,/()[]{}•-*.:;')
-                        start = text_lower.find(matched_text, match.start())
-                        end = start + len(matched_text)
-
-                        # Check if this position overlaps with existing matches
-                        overlap = False
-                        for pos, pos_end in matched_positions:
-                            if (start < pos_end and end > pos) or (pos < end and pos_end > start):
-                                overlap = True
-                                break
-
-                        if not overlap and matched_text:
-                            skills_found.append(matched_text)
-                            matched_positions.add((start, end))
-                            break  # Found with this pattern, move to next variation
-                except re.error:
-                    # Skip if regex pattern is invalid
-                    continue
-
-        return skills_found
+        return [m.text.lower() for m in self.skill_matcher.find(text)]
 
     def normalize_skills(self, skills: List[str]) -> List[str]:
         """
@@ -204,8 +155,8 @@ class NLPProcessor:
 
     def extract_skills_with_context(self, text: str) -> List[str]:
         """
-        Extract skills using both database matching and contextual analysis.
-        This method looks for skills in common sections and patterns.
+        Extract skills, each reported once. Names that are also ordinary words
+        ("Go", "REST") need supporting context; see src/skill_matcher.py.
 
         Args:
             text: The text to process
@@ -216,48 +167,7 @@ class NLPProcessor:
         if not text or not text.strip():
             return []
 
-        # First, get skills from the standard extraction
         skills_found = self.extract_skills(text)
-
-        # Look for skills in common sections
-        text_lower = text.lower()
-
-        # Common skill section headers
-        skill_section_patterns = [
-            r'(?:technical\s+)?skills?\s*:?\s*([^\n]+(?:\n(?!\n)[^\n]+)*)',
-            r'technologies?\s*:?\s*([^\n]+(?:\n(?!\n)[^\n]+)*)',
-            r'tools?\s*:?\s*([^\n]+(?:\n(?!\n)[^\n]+)*)',
-            r'programming\s+languages?\s*:?\s*([^\n]+(?:\n(?!\n)[^\n]+)*)',
-            r'frameworks?\s*:?\s*([^\n]+(?:\n(?!\n)[^\n]+)*)',
-            r'expertise\s*:?\s*([^\n]+(?:\n(?!\n)[^\n]+)*)',
-            r'proficient\s+(?:in|with)\s*:?\s*([^\n]+)',
-            r'experience\s+(?:in|with)\s*:?\s*([^\n]+)',
-        ]
-
-        skill_sections = []
-        for pattern in skill_section_patterns:
-            matches = re.finditer(pattern, text_lower,
-                                  re.MULTILINE | re.IGNORECASE)
-            for match in matches:
-                skill_sections.append(match.group(1))
-
-        # Extract skills from these sections more aggressively
-        for section in skill_sections:
-            # Split by common separators
-            items = re.split(r'[,;•\|\n\t]', section)
-            for item in items:
-                item = item.strip()
-                if item and len(item) > 1:
-                    # Check if this item is a known skill
-                    if self.skill_normalizer.is_known_skill(item):
-                        skills_found.append(item)
-                    else:
-                        # Check each word in the item
-                        words = item.split()
-                        for word in words:
-                            word = word.strip('()[]{}.,;:!?')
-                            if word and self.skill_normalizer.is_known_skill(word):
-                                skills_found.append(word)
 
         # Remove duplicates while preserving order
         seen = set()

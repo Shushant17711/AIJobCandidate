@@ -87,7 +87,7 @@ class TestScoringEngineSynonymIntegration:
 
     def test_skill_match_partial_synonym_match(self, engine_with_synonyms):
         """Test partial matching when some skills match via synonyms."""
-        resume_skills = ["JS", "Django"]
+        resume_skills = ["JS", "Docker"]
         required_skills = ["JavaScript", "Python", "React"]
 
         score, matched, missing, skill_matches, missing_critical = engine_with_synonyms.calculate_skill_match_score(

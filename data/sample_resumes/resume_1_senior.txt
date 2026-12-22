@@ -1,0 +1,21 @@
+ALEX EXAMPLE (fictional sample)
+Senior Software Engineer
+
+SUMMARY
+Software engineer with 8 years of experience building scalable web applications.
+
+SKILLS
+Python, JavaScript, TypeScript, Django, Flask, React, Node.js, PostgreSQL, Redis, Docker, Kubernetes, AWS, Jenkins, Git, REST API, Agile
+
+EXPERIENCE
+Senior Software Engineer, Example Systems (2020 - present)
+- Designed and led the move of a Django application to microservices on AWS
+- Built React front ends in TypeScript, backed by RESTful APIs in Flask
+- Set up CI/CD pipelines with Jenkins and Docker, and mentored four junior developers
+
+Software Engineer, Sample Labs (2016 - 2020)
+- Developed web applications with Python, PostgreSQL and Redis
+- Wrote unit tests and technical documentation, and took part in code reviews
+
+EDUCATION
+Bachelor of Technology, Computer Science

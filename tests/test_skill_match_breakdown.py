@@ -195,7 +195,7 @@ class TestSkillMatchBreakdown:
         assert abs(python_match.final_score - expected_final_score) < 0.01
 
     def test_skill_match_partial_match_score(self, engine):
-        """Test that partial matches (fuzzy matching) have appropriate base_score."""
+        """A more specific skill earns partial credit."""
         resume_skills = ["react-native"]
         required_skills = ["React"]
 
@@ -206,7 +206,7 @@ class TestSkillMatchBreakdown:
         react_match = skill_matches[0]
         assert react_match.job_skill == "react"
         assert react_match.resume_skill == "react-native"
-        # Fuzzy match should have base_score < 1.0 (substring match gets 0.8)
+        # React Native shows React, for 0.8 (data/implied_skills.json)
         assert 0.0 < react_match.base_score <= 0.8
         assert react_match.is_synonym_match is False
 

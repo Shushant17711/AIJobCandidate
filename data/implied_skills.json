@@ -1,0 +1,136 @@
+{
+  "about": "One-way evidence. A candidate who lists a skill on the right has shown the skill on the left (PostgreSQL shows SQL), but not the other way round. Worth 80% of an exact match.",
+  "shown_by": {
+    "JavaScript": [
+      "TypeScript",
+      "Node.js",
+      "React",
+      "Angular",
+      "Next.js",
+      "Express",
+      "jQuery",
+      "Svelte",
+      "Backbone",
+      "Meteor",
+      "React Native",
+      "Jest"
+    ],
+    "TypeScript": [
+      "Angular"
+    ],
+    "React": [
+      "Next.js",
+      "React Native",
+      "Redux",
+      "React Testing Library"
+    ],
+    "Node.js": [
+      "Express"
+    ],
+    "Python": [
+      "Django",
+      "Flask",
+      "FastAPI",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "PyTorch",
+      "Pytest",
+      "PyCharm"
+    ],
+    "Java": [
+      "Spring",
+      "Hibernate",
+      "JUnit",
+      "Struts"
+    ],
+    "Ruby": [
+      "Ruby on Rails",
+      "RSpec"
+    ],
+    "PHP": [
+      "Laravel",
+      "Symfony",
+      "CodeIgniter"
+    ],
+    "C#": [
+      "ASP.NET",
+      "Xamarin"
+    ],
+    "SQL": [
+      "MySQL",
+      "PostgreSQL",
+      "SQL Server",
+      "SQLite",
+      "MariaDB",
+      "Oracle"
+    ],
+    "AWS": [
+      "EC2",
+      "S3",
+      "Lambda",
+      "RDS",
+      "DynamoDB",
+      "CloudFormation",
+      "EKS",
+      "ECS",
+      "CloudWatch",
+      "SageMaker",
+      "Redshift",
+      "API Gateway",
+      "SNS",
+      "SQS",
+      "Glue",
+      "Athena",
+      "Kinesis"
+    ],
+    "Git": [
+      "GitHub",
+      "GitLab",
+      "Bitbucket"
+    ],
+    "CI/CD": [
+      "Jenkins",
+      "CircleCI",
+      "Travis CI",
+      "Azure DevOps",
+      "ArgoCD",
+      "Bamboo",
+      "TeamCity"
+    ],
+    "Docker": [
+      "Kubernetes"
+    ],
+    "Kubernetes": [
+      "Helm",
+      "EKS"
+    ],
+    "Agile": [
+      "Scrum",
+      "Kanban",
+      "SAFe"
+    ],
+    "Machine Learning": [
+      "Deep Learning",
+      "Scikit-learn",
+      "TensorFlow",
+      "PyTorch",
+      "Keras",
+      "Computer Vision",
+      "NLP"
+    ],
+    "Deep Learning": [
+      "TensorFlow",
+      "PyTorch",
+      "Keras"
+    ],
+    "CSS": [
+      "LESS",
+      "Bootstrap",
+      "Tailwind"
+    ],
+    "Elasticsearch": [
+      "ELK Stack"
+    ]
+  }
+}

@@ -15,9 +15,7 @@
         "ES2017",
         "ES2018",
         "ES2019",
-        "ES2020",
-        "Node.js",
-        "NodeJS"
+        "ES2020"
       ]
     },
     {
@@ -67,11 +65,7 @@
     },
     {
       "primary": "Ruby",
-      "synonyms": [
-        "Ruby on Rails",
-        "RoR",
-        "Rails"
-      ]
+      "synonyms": []
     },
     {
       "primary": "PHP",
@@ -82,9 +76,7 @@
     },
     {
       "primary": "Swift",
-      "synonyms": [
-        "SwiftUI"
-      ]
+      "synonyms": []
     },
     {
       "primary": "Kotlin",
@@ -103,8 +95,7 @@
       "synonyms": [
         "Structured Query Language",
         "T-SQL",
-        "PL/SQL",
-        "SQL Server"
+        "PL/SQL"
       ]
     },
     {
@@ -118,8 +109,7 @@
       "primary": "React",
       "synonyms": [
         "ReactJS",
-        "React.js",
-        "React Native"
+        "React.js"
       ]
     },
     {
@@ -202,10 +192,7 @@
       "primary": "AWS",
       "synonyms": [
         "Amazon Web Services",
-        "Amazon AWS",
-        "EC2",
-        "S3",
-        "Lambda"
+        "Amazon AWS"
       ]
     },
     {
@@ -242,8 +229,6 @@
     {
       "primary": "Git",
       "synonyms": [
-        "GitHub",
-        "GitLab",
         "Version Control",
         "Source Control"
       ]
@@ -279,8 +264,7 @@
       "primary": "Elasticsearch",
       "synonyms": [
         "Elastic Search",
-        "ES",
-        "ELK Stack"
+        "ES"
       ]
     },
     {
@@ -401,7 +385,6 @@
     {
       "primary": "Agile",
       "synonyms": [
-        "Scrum",
         "Agile Methodology",
         "Agile Development"
       ]
@@ -554,11 +537,7 @@
     {
       "primary": "Linux",
       "synonyms": [
-        "Unix",
-        "Ubuntu",
-        "CentOS",
-        "RHEL",
-        "Debian"
+        "Unix"
       ]
     },
     {
@@ -588,23 +567,6 @@
       "synonyms": [
         "Apache HTTP Server",
         "Apache Web Server"
-      ]
-    },
-    {
-      "primary": "TestSkill",
-      "synonyms": [
-        "TS",
-        "Test-Skill",
-        "TestingSkill"
-      ]
-    },
-    {
-      "primary": "UpdateTest",
-      "synonyms": [
-        "UT1",
-        "UT2",
-        "UT3",
-        "UT4"
       ]
     }
   ]
