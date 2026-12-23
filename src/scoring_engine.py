@@ -5,12 +5,23 @@ This module provides functionality for calculating relevance scores between
 resumes and job descriptions using keyword matching, skill matching, and TF-IDF similarity.
 """
 
+import json
+import re
+from pathlib import Path
 from typing import List, Tuple, Optional
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from src.models import ProcessedResume, JobDescription, CandidateScore, SkillMatch
 from src.synonym_manager import SynonymManager
 from src.proficiency_detector import ProficiencyDetector
+
+
+IMPLIED_SKILLS_PATH = Path(__file__).resolve().parent.parent / "data" / "implied_skills.json"
+
+
+def _words(text: str) -> set:
+    """Whole words, keeping the characters that belong to names: c++, c#, node.js."""
+    return set(re.findall(r"[a-z0-9][a-z0-9+#.]*", text.lower().replace('-', ' ').replace('/', ' ')))
 
 
 class ScoringEngine:
@@ -42,6 +53,9 @@ class ScoringEngine:
         else:
             self.synonym_manager = synonym_manager
 
+        implied = json.loads(IMPLIED_SKILLS_PATH.read_text(encoding="utf-8"))["shown_by"]
+        self.shown_by = {need.lower(): {s.lower() for s in shown} for need, shown in implied.items()}
+
         # Initialize ProficiencyDetector
         self.proficiency_detector = ProficiencyDetector()
 
@@ -52,7 +66,7 @@ class ScoringEngine:
     ) -> Tuple[float, List[str]]:
         """
         Calculate keyword match score with exact and partial matching.
-        Uses improved fuzzy matching for better accuracy.
+        Partial matches compare whole words.
 
         Args:
             resume_keywords: List of keywords from the resume
@@ -77,47 +91,26 @@ class ScoringEngine:
 
         for job_kw in job_kw_lower:
             match_score = 0.0
-            matched = False
 
             # Exact match
             if job_kw in resume_kw_lower:
                 matched_keywords.append(job_kw)
                 match_score = 1.0
-                matched = True
             else:
-                # Partial match - check if job keyword is substring of resume keyword or vice versa
+                # Partial match on whole words, never on letters: "java" is not in "javascript".
+                job_words = {w for w in _words(job_kw) if len(w) > 2}
                 for resume_kw in resume_kw_lower:
-                    if len(job_kw) > 3 and len(resume_kw) > 3:
-                        # For longer keywords, check substring matches
-                        if job_kw in resume_kw or resume_kw in job_kw:
-                            if not matched:
-                                matched_keywords.append(job_kw)
-                                match_score = 0.7
-                                matched = True
-                                break
-
-                    # Check word-level overlap for multi-word keywords
-                    job_words = set(job_kw.replace(
-                        '-', ' ').replace('/', ' ').split())
-                    resume_words = set(resume_kw.replace(
-                        '-', ' ').replace('/', ' ').split())
-
-                    # Filter out very short words (likely articles, prepositions)
-                    job_words = {w for w in job_words if len(w) > 2}
-                    resume_words = {w for w in resume_words if len(w) > 2}
-
-                    if job_words and resume_words:
-                        overlap = len(job_words & resume_words)
-                        overlap_ratio = overlap / len(job_words)
-
-                        # If significant overlap, consider it a match
+                    resume_words = {w for w in _words(resume_kw) if len(w) > 2}
+                    if not job_words or not resume_words:
+                        continue
+                    if job_words <= resume_words or resume_words <= job_words:
+                        match_score = max(match_score, 0.7)
+                    else:
+                        overlap_ratio = len(job_words & resume_words) / len(job_words)
                         if overlap_ratio >= 0.6:
-                            if not matched:
-                                matched_keywords.append(job_kw)
-                                match_score = 0.5 + \
-                                    (overlap_ratio * 0.3)  # 0.5 to 0.8
-                                matched = True
-                                break
+                            match_score = max(match_score, 0.5 + overlap_ratio * 0.2)
+                if match_score:
+                    matched_keywords.append(job_kw)
 
             match_scores.append(match_score)
 
@@ -138,7 +131,7 @@ class ScoringEngine:
     ) -> Tuple[float, List[str], List[str], List[SkillMatch], List[str]]:
         """
         Calculate skill match score comparing resume skills to required skills.
-        Uses exact matching, synonym matching, and fuzzy matching for better accuracy.
+        Uses exact matches, synonyms, and one-way evidence (data/implied_skills.json).
         Applies importance weights to prioritize critical skills.
 
         Args:
@@ -217,37 +210,15 @@ class ScoringEngine:
                         is_synonym_match = True
                         break
 
-                # If no synonym match, try fuzzy matching
+                # A more specific skill shows the general one: PostgreSQL shows SQL.
                 if not matched:
-                    # Fuzzy matching - check if required skill is part of resume skill or vice versa
-                    for resume_skill in resume_skills_lower:
-                        # Check substring matches (e.g., "react" matches "react.js")
-                        if req_skill in resume_skill or resume_skill in req_skill:
-                            # Give partial credit for substring matches
-                            if not matched:
-                                matched_skills.append(req_skill)
-                                base_score = 0.8
-                                matched = True
-                                matched_resume_skill = resume_skill
-                                break
-
-                        # Check for common abbreviations and variations
-                        # (e.g., "js" and "javascript", "k8s" and "kubernetes")
-                        req_words = set(req_skill.replace(
-                            '-', ' ').replace('/', ' ').split())
-                        resume_words = set(resume_skill.replace(
-                            '-', ' ').replace('/', ' ').split())
-
-                        # If there's significant word overlap, consider it a partial match
-                        if req_words and resume_words:
-                            overlap = len(req_words & resume_words)
-                            if overlap > 0 and overlap >= len(req_words) * 0.5:
-                                if not matched:
-                                    matched_skills.append(req_skill)
-                                    base_score = 0.6
-                                    matched = True
-                                    matched_resume_skill = resume_skill
-                                    break
+                    shown_by = self.shown_by.get(req_skill, ())
+                    evidence = next((s for s in sorted(resume_skills_lower) if s.replace('-', ' ') in shown_by or s in shown_by), None)
+                    if evidence:
+                        matched_skills.append(req_skill)
+                        base_score = 0.8
+                        matched = True
+                        matched_resume_skill = evidence
 
             if not matched:
                 missing_skills.append(req_skill)

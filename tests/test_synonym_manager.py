@@ -72,7 +72,7 @@ class TestSynonymManager:
         manager = SynonymManager()
 
         # Should use default path data/synonyms.json
-        assert manager.synonyms_db_path == "data/synonyms.json"
+        assert manager.synonyms_db_path.replace("\\", "/").endswith("data/synonyms.json")
 
     def test_get_primary_skill_exact_match(self, manager_with_data):
         """Test getting primary skill with exact primary name."""

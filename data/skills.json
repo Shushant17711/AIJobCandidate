@@ -919,7 +919,6 @@
         ],
         "Adaptability": [
             "adaptability",
-            "flexible",
             "flexibility",
             "adaptable"
         ],
@@ -929,14 +928,10 @@
             "analytical skills"
         ],
         "Creativity": [
-            "creativity",
-            "creative",
-            "innovative",
-            "innovation"
+            "creativity"
         ],
         "Project Management": [
             "project management",
-            "pm",
             "managing projects",
             "pmp"
         ],
@@ -958,8 +953,7 @@
         "Mentoring": [
             "mentoring",
             "mentor",
-            "coaching",
-            "training"
+            "coaching"
         ],
         "Presentation": [
             "presentation",
@@ -999,7 +993,6 @@
         ],
         "Computer Vision": [
             "computer vision",
-            "cv",
             "image processing"
         ],
         "Data Analysis": [

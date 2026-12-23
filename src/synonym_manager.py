@@ -33,7 +33,8 @@ class SynonymManager:
                             If None, uses default path 'data/synonyms.json'
         """
         if synonyms_db_path is None:
-            synonyms_db_path = "data/synonyms.json"
+            synonyms_db_path = str(
+                Path(__file__).resolve().parent.parent / "data" / "synonyms.json")
 
         self.synonyms_db_path = synonyms_db_path
 
